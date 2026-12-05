@@ -1,0 +1,720 @@
+{
+  "generatedAt": "2026-12-04T22:12:59.277Z",
+  "environments": [
+    {
+      "label": "live",
+      "account": "111111111111",
+      "region": "eu-west-2",
+      "errors": [],
+      "findings": [
+        {
+          "severity": "high",
+          "code": "ALLOWLIST_NOT_ENFORCED",
+          "where": "live: live-api-acl / AllowOffice",
+          "text": "The web ACL default action is Allow, so this Allow rule restricts nobody. Set the default action to Block, or change the rule to \"Block if NOT in IP set\"."
+        },
+        {
+          "severity": "high",
+          "code": "STAGE_WITHOUT_WAF",
+          "where": "live: API legacy-reports-api / stage v1",
+          "text": "No WAF attached to this stage. The default URL https://def456.execute-api.eu-west-2.amazonaws.com/v1 is enabled, so it can be reached without passing any WAF in front of the custom domain."
+        },
+        {
+          "severity": "medium",
+          "code": "ALLOWLIST_SKIPS_RULES",
+          "where": "live: live-api-acl / AllowOffice",
+          "text": "Allowlisted clients skip every later rule (BlockScanners, AWSManagedRulesCommonRuleSet, AWSManagedRulesSQLiRuleSet). A compromised allowlisted machine would bypass them. \"Block if NOT in IP set\" restricts access the same way and still runs later rules."
+        },
+        {
+          "severity": "info",
+          "code": "ALLOWLIST_PRESENT",
+          "where": "live: live-api-acl",
+          "text": "1 allowlist rule(s), default action Allow. Attached to: abc123/stages/prod."
+        },
+        {
+          "severity": "info",
+          "code": "DEFAULT_ENDPOINT_ENABLED",
+          "where": "live: API client-api",
+          "text": "The default execute-api URL is enabled. The stage WAF covers it, but if every client uses the custom domain, disabling it removes one more way in."
+        }
+      ],
+      "entries": [
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "203.0.113.0/28",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [],
+          "addresses": 16,
+          "owner": {
+            "network": "CLIENT-OFFICE-NET",
+            "org": "Example Department",
+            "country": "GB"
+          },
+          "usage": {
+            "requests": 160,
+            "blocked": 0,
+            "lastSeen": 1795175940000,
+            "distinctIps": 2
+          },
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "203.0.113.5/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [
+            {
+              "code": "UNUSED",
+              "detail": "90 days"
+            },
+            {
+              "code": "REDUNDANT",
+              "detail": "203.0.113.0/28"
+            }
+          ],
+          "addresses": 1,
+          "owner": null,
+          "usage": {
+            "requests": 0,
+            "blocked": 0,
+            "lastSeen": null,
+            "distinctIps": 0
+          },
+          "severity": "medium"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "198.51.100.10/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [],
+          "addresses": 1,
+          "owner": {
+            "network": "SUPPLIER-VPN",
+            "org": "Example Supplier Ltd",
+            "country": "GB"
+          },
+          "usage": {
+            "requests": 25,
+            "blocked": 0,
+            "lastSeen": 1794911040000,
+            "distinctIps": 1
+          },
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "81.2.69.142/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [
+            {
+              "code": "CONSUMER_ISP",
+              "detail": "BT-CENTRAL-PLUS"
+            },
+            {
+              "code": "UNUSED",
+              "detail": "90 days"
+            },
+            {
+              "code": "DUPLICATE",
+              "detail": "SG sg-0old (old-jumpbox) tcp/3389"
+            }
+          ],
+          "addresses": 1,
+          "owner": {
+            "network": "BT-CENTRAL-PLUS",
+            "org": "British Telecommunications PLC",
+            "country": "GB"
+          },
+          "usage": {
+            "requests": 0,
+            "blocked": 0,
+            "lastSeen": null,
+            "distinctIps": 0
+          },
+          "severity": "medium"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "52.56.10.20/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [
+            {
+              "code": "CLOUD_RANGE",
+              "detail": "AWS EC2 eu-west-2"
+            },
+            {
+              "code": "UNUSED",
+              "detail": "90 days"
+            }
+          ],
+          "addresses": 1,
+          "owner": null,
+          "usage": {
+            "requests": 0,
+            "blocked": 0,
+            "lastSeen": null,
+            "distinctIps": 0
+          },
+          "severity": "high"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "35.176.0.0/15",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [
+            {
+              "code": "VERY_WIDE"
+            },
+            {
+              "code": "CLOUD_RANGE",
+              "detail": "AWS AMAZON eu-west-2"
+            },
+            {
+              "code": "UNUSED",
+              "detail": "90 days"
+            }
+          ],
+          "addresses": 131072,
+          "owner": null,
+          "usage": {
+            "requests": 0,
+            "blocked": 0,
+            "lastSeen": null,
+            "distinctIps": 0
+          },
+          "severity": "critical"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "3.10.20.30/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "live-api-acl/AllowOffice"
+          ],
+          "flags": [
+            {
+              "code": "OWN_IP"
+            }
+          ],
+          "addresses": 1,
+          "owner": null,
+          "usage": {
+            "requests": 300,
+            "blocked": 0,
+            "lastSeen": 1795186740000,
+            "distinctIps": 1
+          },
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/old-contractors/old-contractors-id",
+          "location": "WAF IP set old-contractors",
+          "role": "unreferenced",
+          "cidr": "192.0.2.50/32",
+          "description": "Contractors 2023",
+          "usedBy": [],
+          "flags": [
+            {
+              "code": "UNREFERENCED_SET"
+            },
+            {
+              "code": "UNUSED",
+              "detail": "90 days"
+            }
+          ],
+          "addresses": 1,
+          "owner": null,
+          "usage": {
+            "requests": 0,
+            "blocked": 0,
+            "lastSeen": null,
+            "distinctIps": 0
+          },
+          "severity": "medium"
+        },
+        {
+          "env": "live",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:111111111111:regional/ipset/blocked-scanners/blocked-scanners-id",
+          "location": "WAF IP set blocked-scanners",
+          "role": "blocklist",
+          "cidr": "45.155.205.233/32",
+          "description": "",
+          "usedBy": [
+            "live-api-acl/BlockScanners"
+          ],
+          "flags": [
+            {
+              "code": "BLOCKLIST"
+            }
+          ],
+          "addresses": 1,
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "sg",
+          "list": "sg-0web",
+          "location": "SG sg-0web (live-web) tcp/443",
+          "role": "sg-ingress",
+          "cidr": "0.0.0.0/0",
+          "description": "public HTTPS",
+          "usedBy": [],
+          "sgId": "sg-0web",
+          "adminPorts": [],
+          "webOnly": true,
+          "flags": [
+            {
+              "code": "PUBLIC_WEB"
+            }
+          ],
+          "addresses": 4294967296,
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "sg",
+          "list": "sg-0web",
+          "location": "SG sg-0web (live-web) tcp/22",
+          "role": "sg-ingress",
+          "cidr": "0.0.0.0/0",
+          "description": "temp - remove",
+          "usedBy": [],
+          "sgId": "sg-0web",
+          "adminPorts": [
+            "SSH"
+          ],
+          "webOnly": false,
+          "flags": [
+            {
+              "code": "ADMIN_PORT_WORLD",
+              "detail": "SSH"
+            }
+          ],
+          "addresses": 4294967296,
+          "severity": "critical"
+        },
+        {
+          "env": "live",
+          "kind": "sg",
+          "list": "sg-0db",
+          "location": "SG sg-0db (live-db) tcp/5432",
+          "role": "sg-ingress",
+          "cidr": "10.0.0.0/16",
+          "description": "VPC",
+          "usedBy": [],
+          "sgId": "sg-0db",
+          "adminPorts": [
+            "PostgreSQL"
+          ],
+          "webOnly": false,
+          "flags": [],
+          "addresses": 65536,
+          "severity": "info"
+        },
+        {
+          "env": "live",
+          "kind": "sg",
+          "list": "sg-0old",
+          "location": "SG sg-0old (old-jumpbox) tcp/3389",
+          "role": "sg-ingress",
+          "cidr": "81.2.69.142/32",
+          "description": "Dave home",
+          "usedBy": [],
+          "sgId": "sg-0old",
+          "adminPorts": [
+            "RDP"
+          ],
+          "webOnly": false,
+          "flags": [
+            {
+              "code": "SG_UNATTACHED"
+            },
+            {
+              "code": "CONSUMER_ISP",
+              "detail": "BT-CENTRAL-PLUS"
+            },
+            {
+              "code": "DUPLICATE",
+              "detail": "WAF IP set office-allowlist"
+            }
+          ],
+          "addresses": 1,
+          "owner": {
+            "network": "BT-CENTRAL-PLUS",
+            "org": "British Telecommunications PLC",
+            "country": "GB"
+          },
+          "severity": "medium"
+        }
+      ],
+      "unknownClients": [
+        {
+          "ip": "185.220.101.4",
+          "requests": 60,
+          "blocked": 0,
+          "lastSeen": 1795172340000
+        },
+        {
+          "ip": "45.155.205.233",
+          "requests": 30,
+          "blocked": 30,
+          "lastSeen": 1795084140000
+        },
+        {
+          "ip": "104.28.9.1",
+          "requests": 12,
+          "blocked": 0,
+          "lastSeen": 1795169460000
+        }
+      ]
+    },
+    {
+      "label": "preprod",
+      "account": "222222222222",
+      "region": "eu-west-2",
+      "errors": [],
+      "findings": [
+        {
+          "severity": "medium",
+          "code": "FORWARDED_IP",
+          "where": "preprod: preprod-acl / BlockNotAllowlisted",
+          "text": "Allowlist is matched against the X-Forwarded-For header. Clients can set that header themselves unless a trusted proxy in front (e.g. CloudFront) overwrites it."
+        },
+        {
+          "severity": "info",
+          "code": "ALLOWLIST_PRESENT",
+          "where": "preprod: preprod-acl",
+          "text": "1 allowlist rule(s), default action Allow. Attached to: pre123/stages/preprod."
+        },
+        {
+          "severity": "info",
+          "code": "DEFAULT_ENDPOINT_ENABLED",
+          "where": "preprod: API client-api",
+          "text": "The default execute-api URL is enabled. The stage WAF covers it, but if every client uses the custom domain, disabling it removes one more way in."
+        }
+      ],
+      "entries": [
+        {
+          "env": "preprod",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:222222222222:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "203.0.113.0/28",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "preprod-acl/BlockNotAllowlisted"
+          ],
+          "flags": [
+            {
+              "code": "REDUNDANT",
+              "detail": "0.0.0.0/0"
+            }
+          ],
+          "addresses": 16,
+          "owner": {
+            "network": "CLIENT-OFFICE-NET",
+            "org": "Example Department",
+            "country": "GB"
+          },
+          "severity": "low"
+        },
+        {
+          "env": "preprod",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:222222222222:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "198.51.100.10/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "preprod-acl/BlockNotAllowlisted"
+          ],
+          "flags": [
+            {
+              "code": "REDUNDANT",
+              "detail": "0.0.0.0/0"
+            }
+          ],
+          "addresses": 1,
+          "owner": {
+            "network": "SUPPLIER-VPN",
+            "org": "Example Supplier Ltd",
+            "country": "GB"
+          },
+          "severity": "low"
+        },
+        {
+          "env": "preprod",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:222222222222:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "81.2.69.142/32",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "preprod-acl/BlockNotAllowlisted"
+          ],
+          "flags": [
+            {
+              "code": "CONSUMER_ISP",
+              "detail": "BT-CENTRAL-PLUS"
+            },
+            {
+              "code": "REDUNDANT",
+              "detail": "0.0.0.0/0"
+            }
+          ],
+          "addresses": 1,
+          "owner": {
+            "network": "BT-CENTRAL-PLUS",
+            "org": "British Telecommunications PLC",
+            "country": "GB"
+          },
+          "severity": "medium"
+        },
+        {
+          "env": "preprod",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:222222222222:regional/ipset/office-allowlist/office-allowlist-id",
+          "location": "WAF IP set office-allowlist",
+          "role": "allowlist",
+          "cidr": "0.0.0.0/0",
+          "description": "Client office + supplier",
+          "usedBy": [
+            "preprod-acl/BlockNotAllowlisted"
+          ],
+          "flags": [
+            {
+              "code": "ANY"
+            }
+          ],
+          "addresses": 4294967296,
+          "severity": "critical"
+        }
+      ],
+      "unknownClients": []
+    },
+    {
+      "label": "dev",
+      "account": "333333333333",
+      "region": "eu-west-2",
+      "errors": [],
+      "findings": [
+        {
+          "severity": "medium",
+          "code": "ALLOWLIST_SKIPS_RULES",
+          "where": "dev: dev-acl / AllowDevTeam",
+          "text": "Allowlisted clients skip every later rule (AllowHealthCheck, AWSManagedRulesCommonRuleSet). A compromised allowlisted machine would bypass them. \"Block if NOT in IP set\" restricts access the same way and still runs later rules."
+        },
+        {
+          "severity": "medium",
+          "code": "ALLOW_WITHOUT_IP",
+          "where": "dev: dev-acl / AllowHealthCheck",
+          "text": "Rule (priority 1) allows traffic without checking the allowlist. Fine for e.g. health checks, but confirm it is meant to bypass it."
+        },
+        {
+          "severity": "medium",
+          "code": "STAGE_WITHOUT_WAF",
+          "where": "dev: API client-api / stage dev",
+          "text": "No WAF attached to this stage. Only a WAF in front of the custom domain (e.g. on CloudFront) can protect it; check there is one."
+        },
+        {
+          "severity": "low",
+          "code": "ACL_UNATTACHED",
+          "where": "dev: dev-acl",
+          "text": "Web ACL is not attached to any resource, so none of its rules apply."
+        },
+        {
+          "severity": "info",
+          "code": "ALLOWLIST_PRESENT",
+          "where": "dev: dev-acl",
+          "text": "1 allowlist rule(s), default action Block. Attached to: nothing."
+        }
+      ],
+      "entries": [
+        {
+          "env": "dev",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:333333333333:regional/ipset/dev-team/dev-team-id",
+          "location": "WAF IP set dev-team",
+          "role": "allowlist",
+          "cidr": "203.0.113.0/28",
+          "description": "Dev team",
+          "usedBy": [
+            "dev-acl/AllowDevTeam"
+          ],
+          "flags": [],
+          "addresses": 16,
+          "owner": {
+            "network": "CLIENT-OFFICE-NET",
+            "org": "Example Department",
+            "country": "GB"
+          },
+          "severity": "info"
+        },
+        {
+          "env": "dev",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:333333333333:regional/ipset/dev-team/dev-team-id",
+          "location": "WAF IP set dev-team",
+          "role": "allowlist",
+          "cidr": "86.150.1.77/32",
+          "description": "Dev team",
+          "usedBy": [
+            "dev-acl/AllowDevTeam"
+          ],
+          "flags": [
+            {
+              "code": "CONSUMER_ISP",
+              "detail": "VIRGIN-MEDIA-DYNAMIC"
+            }
+          ],
+          "addresses": 1,
+          "owner": {
+            "network": "VIRGIN-MEDIA-DYNAMIC",
+            "org": "Virgin Media Limited",
+            "country": "GB"
+          },
+          "severity": "medium"
+        },
+        {
+          "env": "dev",
+          "kind": "waf",
+          "list": "arn:aws:wafv2:eu-west-2:333333333333:regional/ipset/dev-team/dev-team-id",
+          "location": "WAF IP set dev-team",
+          "role": "allowlist",
+          "cidr": "198.51.100.10/32",
+          "description": "Dev team",
+          "usedBy": [
+            "dev-acl/AllowDevTeam"
+          ],
+          "flags": [],
+          "addresses": 1,
+          "owner": {
+            "network": "SUPPLIER-VPN",
+            "org": "Example Supplier Ltd",
+            "country": "GB"
+          },
+          "severity": "info"
+        }
+      ],
+      "unknownClients": []
+    }
+  ],
+  "consistency": {
+    "envs": [
+      "live",
+      "preprod",
+      "dev"
+    ],
+    "total": 9,
+    "differing": [
+      {
+        "cidr": "203.0.113.5/32",
+        "present": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "cidr": "81.2.69.142/32",
+        "present": [
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "cidr": "52.56.10.20/32",
+        "present": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "cidr": "35.176.0.0/15",
+        "present": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "cidr": "3.10.20.30/32",
+        "present": [
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "cidr": "0.0.0.0/0",
+        "present": [
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "cidr": "86.150.1.77/32",
+        "present": [
+          false,
+          false,
+          true
+        ]
+      }
+    ]
+  }
+}

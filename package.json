@@ -1,0 +1,14 @@
+{
+  "name": "allowlist-audit",
+  "version": "0.1.0",
+  "description": "Read-only audit of IP allowlists across AWS WAF IP sets, security groups and API Gateway resource policies, cross-checked against real traffic.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "bin": { "allowlist-audit": "bin/audit.js" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/audit.js --demo --out demo-report"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
